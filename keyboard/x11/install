@@ -1,0 +1,124 @@
+#! /bin/sh
+#
+#  installs the khmer unicode keyboard into X11R6 folders
+#
+
+#  you must be root
+if [ `id -u` != "0" ] ; then
+	echo "You must be root to run this script!"
+	exit 1
+fi
+
+#
+#  make a backup and tell what you do
+echo "Installation of Khmer unicode keyboard for X11" 
+echo
+if [ -d /usr/X11R6/lib/X11/xkb/symbols/pc ]
+then
+  cp --backup=t -v ./kh /usr/X11R6/lib/X11/xkb/symbols/pc/kh
+else
+  cp --backup=t -v ./kh /usr/X11R6/lib/X11/xkb/symbols/kh
+fi
+echo
+
+# look for both xorg or xfree86 installation
+for file in /usr/X11R6/lib/X11/xkb/rules/xorg.lst /usr/X11R6/lib/X11/xkb/rules/xfree86.lst
+do
+  if [ -f $file -a ! -L $file ]  # test if file is present and not a link
+  then
+    if grep -qi "khmer" "$file"   # is there Khmer in the file already ?
+    then
+      echo "Warning: $file includes Khmer already!"
+    else
+      if grep -qi "Kannada" "$file"   # is there Kannada in the file 
+      then
+        cp --backup=t --force -v "$file" "$file"   # create a backup file
+        sed -i 's/Kannada/Kannada\n  kh              Khmer (unicode)/g' $file # add infos for Khmer
+        echo "$file changed"
+      else
+        if grep -qi "Kyrgyzstan" "$file"   # is there Kannada in the file 
+        then
+          cp --backup=t --force -v "$file" "$file"   # create a backup file
+          sed -i 's/Kyrgyzstan/Kyrgyzstan\n  kh              Khmer (unicode)/g' $file # add infos for Khmer
+          echo "$file changed"
+        else
+          echo "Error: $file could not be changed!"
+        fi
+      fi
+    fi
+  fi
+done
+echo
+
+
+# look for both xorg or xfree86 installation
+for file in /usr/X11R6/lib/X11/xkb/rules/xorg.xml /usr/X11R6/lib/X11/xkb/rules/xfree86.xml
+do
+  if [ -f $file -a ! -L $file ]  # test if file is present and not a link
+  then
+    if grep -qi "khmer" "$file"   # is there Khmer in the file already ?
+    then
+      echo "Warning: $file includes Khmer already!"
+    else
+      if grep -qi "<name>la<\/name>" "$file"   # is Lao in the file?
+      then
+        cp --backup=t --force -v "$file" "$file"   # create a backup file
+        sed -i -f km-la.sed $file                  # add infos for Khmer
+        echo "$file changed"
+      else
+        if grep -qi "<name>ko<\/name>" "$file"   # is Korean in the file?
+        then
+          cp --backup=t --force -v "$file" "$file"   # create a backup file
+          sed -i -f km-ko.sed $file                  # add infos for Khmer
+          echo "$file changed"
+        else
+          echo "Error: $file could not be changed!"
+        fi
+      fi
+    fi
+  fi
+done
+echo
+
+# search the compose files where Khmer must be added
+# we do this only in UTF-8 locale
+#
+# this is where Ubuntu has its files
+for folder in /usr/share/X11/locale/*UTF-8
+do
+  file="$folder/Compose"
+  if [ -f "$file" ]   # is there a compose file?
+  then
+    if grep -q "<U17ff>" "$file"   # is there Khmer in the file already
+    then
+      echo "Warning: $file includes Khmer already!"
+    else
+      cp --backup=t --force -v "$file" "$file"   # create a backup file
+      cat Compose >>"$file"                      # append Khmer
+      echo "$file Khmer added"
+    fi
+  fi 
+done
+
+# search the compose files where Khmer must be added
+# we do this only in UTF-8 locale
+for folder in /usr/X11R6/lib/X11/locale/*UTF-8
+do
+  file="$folder/Compose"
+  if [ -f "$file" ]   # is there a compose file?
+  then
+    if grep -q "<U17ff>" "$file"   # is there Khmer in the file already
+    then
+      echo "Warning: $file includes Khmer already!"
+    else
+      cp --backup=t --force -v "$file" "$file"   # create a backup file
+      cat Compose >>"$file"                      # append Khmer
+      echo "$file Khmer added"
+    fi
+  fi 
+done
+
+echo 
+echo "Please don't forget to set your locale to an unicode one, like en_US.UTF-8! "
+echo "(see also README file)"
+echo 

@@ -1,0 +1,40 @@
+
+version 1.0.1
+-------------
+- changed the installer to work on Ubuntu, 
+  thanks to Tim Schellenberg for the fix and information
+
+
+version 1.0
+-----------
+- this is now the official NIDA keyboard
+
+
+version 0.7
+-----------
+- add the '=' sign and move U17b1 to key 'O'
+
+version 0.6
+-----------
+
+- added non-breaking space (U00a0) to right alt + space
+- improved installation script:
+    does not replace files but add needed information
+    does support all UTF-8 locale now
+    does support xfree86 as well as xorg
+- update README for Gnome desktop
+
+
+version 0.5
+-----------
+
+- added u17A8, u17dd and u17dc 
+- added a 4th level available with Right ALT + shift
+  for u19e0 - u19ff (lunar date symbols)
+  and u17f0 - u17f9 (divination signs) 
+
+
+version 0.4
+-----------
+
+- added ZWJ to layout 

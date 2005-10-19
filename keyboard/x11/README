@@ -1,0 +1,105 @@
+Khmer Unicode keyboard for XFree86 v.4.3
+----------------------------------------
+
+version: 1.0.1
+from:    14.09.2005
+author:  Jens Herden   (jens at khmeros.info)
+
+
+This package contains the files for a Khmer Unicode keyboard with XFree86 or XOrg.
+The layout can be seen in the *.pdf document.
+
+There are four levels in this keyboard layout:
+
+	1. without modifier key
+	2. with Shift
+	3. with Right Alt
+	4. with Right Alt + Shift 
+	   (for rarely used characters not shown in the PDF document)
+
+Installation
+============
+
+Please cd into the folder where you unpacked your file and execute the script: 
+    
+    ./install
+
+You need to be root user!
+
+The installation script is quite smart yet. It should install everything that is needed
+into the correct files and folders. If you have any problem you can look for the created 
+backup files and rename them after removing the original. 
+Please consider to inform me about any problem that you face during installation.
+
+
+Next step is to check the locale setting so that the keyboard can work propperly. You must use 
+a unicode capable locale like "en_US.UTF-8" or "de_DE.UTF-8". You may use the "locale" command
+in a terminal to find out what locale you are using. 
+
+If your locale is not set like this then you may add the following to your ~/.profile file:
+
+ LANG="en_US.UTF-8"
+ export LANG
+
+System wide is this possible in /etc/profile 
+
+If you are running SuSe you may use Yast and go to System | 'Editor for /etc/sysconfig' 
+and change the setting under System | Environment | Language | RC_LANG to en_US.UTF-8 . 
+Attention this is also for the whole system!
+
+Other distributions may have other ways to set the system locale. But I am not aware of them
+yet. 
+
+
+How to use
+==========
+
+There are several ways to use this files.
+
+You can use in a konsole:           setxkbmap -layout kh
+
+You can switch to english with:     setxkbmap -layout us
+
+Please notice that you have to replace 'us' in the layout if your keyboard was not
+english before ;-)
+
+If you find it impossible to type with the Khmer keyboard the English command to switch
+back to the English keyboard try to change to a textkonsole with ctrl+alt+F1 and type
+there:
+          setxkbmap -layout us -display :0.0
+
+
+KDE
+===
+          
+In KDE use the Control Center and go to Regional & Accessibility | Keyboard Layout.
+You can add Khmer there and switch with one click between Khmer and the old layout with
+the icon in the taskbar. Make sure that on the page 'Xkb Options' the option 'Reset old Options'
+is set.
+
+If you do not find Khmer in the Control Center and you are using XOrg you have to create a 
+symbolic link from the xorg.lst file to xfree86.lst:
+
+ln -s /usr/X11R6/lib/X11/xkb/rules/xorg.lst /usr/X11R6/lib/X11/xkb/rules/xfree86.lst
+
+You must be root for this. 
+
+
+GNOME
+=====
+
+The Gnome Control Center has under Hardware an icon for Keyboard. Choose this and switch to Layouts, 
+there you find in the list of Available layouts "Khmer (unicode)". You can add this to your selected layouts. 
+
+Adding the keyboard indicator to the panel gives you visual feedback and a way to switch with a mouse click. 
+
+If you do not find Khmer in the Control Center and you are using XOrg you have to create a 
+symbolic link from the xorg.lst file to xfree86.lst:
+
+ln -s /usr/X11R6/lib/X11/xkb/rules/xorg.xml /usr/X11R6/lib/X11/xkb/rules/xfree86.xml
+
+You must be root for this. 
+
+In my installation Gnome does not work with the keys that produce two unicode characters. I don't 
+know yet why but you can type the two components individually. 
+E.g. ោ‍ះ can be typed as ោ​ះ
