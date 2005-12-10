@@ -22,7 +22,7 @@ fi
 echo
 
 # look for both xorg or xfree86 installation
-for file in /usr/X11R6/lib/X11/xkb/rules/xorg.lst /usr/X11R6/lib/X11/xkb/rules/xfree86.lst
+for file in /usr/X11R6/lib/X11/xkb/rules/xorg.lst /usr/X11R6/lib/X11/xkb/rules/xfree86.lst /usr/X11R6/lib/X11/xkb/rules/base.lst
 do
   if [ -f $file -a ! -L $file ]  # test if file is present and not a link
   then
@@ -30,16 +30,16 @@ do
     then
       echo "Warning: $file includes Khmer already!"
     else
-      if grep -qi "Kannada" "$file"   # is there Kannada in the file 
+      if grep -qi "Kyrgyzstan" "$file"   # is there Kyrgyzstan in the file 
       then
         cp --backup=t --force -v "$file" "$file"   # create a backup file
-        sed -i 's/Kannada/Kannada\n  kh              Khmer (unicode)/g' $file # add infos for Khmer
+        sed -i 's/Kyrgyzstan/Kyrgyzstan\n  kh              Khmer (unicode)/g' $file # add infos for Khmer
         echo "$file changed"
       else
-        if grep -qi "Kyrgyzstan" "$file"   # is there Kannada in the file 
+        if grep -qi "Kannada" "$file"   # is there Kannada in the file 
         then
           cp --backup=t --force -v "$file" "$file"   # create a backup file
-          sed -i 's/Kyrgyzstan/Kyrgyzstan\n  kh              Khmer (unicode)/g' $file # add infos for Khmer
+          sed -i 's/Kannada/Kannada\n  kh              Khmer (unicode)/g' $file # add infos for Khmer
           echo "$file changed"
         else
           echo "Error: $file could not be changed!"
@@ -52,7 +52,7 @@ echo
 
 
 # look for both xorg or xfree86 installation
-for file in /usr/X11R6/lib/X11/xkb/rules/xorg.xml /usr/X11R6/lib/X11/xkb/rules/xfree86.xml
+for file in /usr/X11R6/lib/X11/xkb/rules/xorg.xml /usr/X11R6/lib/X11/xkb/rules/xfree86.xml /usr/X11R6/lib/X11/xkb/rules/base.xml
 do
   if [ -f $file -a ! -L $file ]  # test if file is present and not a link
   then

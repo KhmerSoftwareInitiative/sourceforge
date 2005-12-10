@@ -1,4 +1,10 @@
 
+version 1.0.2
+-------------
+- another change to the installer to work on Ubuntu
+- change so that install on Suse 10 works
+
+
 version 1.0.1
 -------------
 - changed the installer to work on Ubuntu, 
