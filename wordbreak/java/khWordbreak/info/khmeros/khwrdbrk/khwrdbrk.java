@@ -37,7 +37,7 @@ import java.io.*;
  */
 public class khwrdbrk {
 	
-	static String VERSION = "\nkhwrdbrk 0.3 \n" +
+	static String VERSION = "\nkhwrdbrk 1.0 \n" +
 							"A tool to insert word breaking characters in Khmer unicode text. \n" +
                             "Input and Output is UTF-8 encoded. \n\n" +
 							"Written by Jens Herden\n" +
