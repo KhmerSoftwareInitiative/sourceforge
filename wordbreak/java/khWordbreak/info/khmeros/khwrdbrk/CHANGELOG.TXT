@@ -1,0 +1,9 @@
+version 0.3
+		- add the LGPL licence and make a package with the source included
+
+version 0.2
+      	- avoid the stack overflow by removing recursion
+      	- no crash if there is no Khmer text but other
+ 
+version 0.1 
+		- Created on Oct 6, 2004
