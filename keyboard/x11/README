@@ -1,8 +1,8 @@
-Khmer Unicode keyboard for XFree86 v.4.3
-----------------------------------------
+Khmer Unicode keyboard for XFree86 and XOrg
+-------------------------------------------
 
-version: 1.0.1
-from:    14.09.2005
+version: 1.0.2
+from:    28.12.2005
 author:  Jens Herden   (jens at khmeros.info)
 
 
@@ -71,7 +71,7 @@ there:
 
 KDE
 ===
-          
+
 In KDE use the Control Center and go to Regional & Accessibility | Keyboard Layout.
 You can add Khmer there and switch with one click between Khmer and the old layout with
 the icon in the taskbar. Make sure that on the page 'Xkb Options' the option 'Reset old Options'
@@ -82,7 +82,7 @@ symbolic link from the xorg.lst file to xfree86.lst:
 
 ln -s /usr/X11R6/lib/X11/xkb/rules/xorg.lst /usr/X11R6/lib/X11/xkb/rules/xfree86.lst
 
-You must be root for this. 
+You must be root for this.
 
 
 GNOME
@@ -100,6 +100,6 @@ ln -s /usr/X11R6/lib/X11/xkb/rules/xorg.xml /usr/X11R6/lib/X11/xkb/rules/xfree86
 
 You must be root for this. 
 
-In my installation Gnome does not work with the keys that produce two unicode characters. I don't 
-know yet why but you can type the two components individually. 
+Gnome does not work with the keys that produce two unicode characters. But you can type the 
+two components individually. 
 E.g. ោ‍ះ can be typed as ោ​ះ
