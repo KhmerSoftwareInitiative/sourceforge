@@ -1,0 +1,244 @@
+::   khmer unicode keyboard for Mac 
+::      to be used with http://wordherd.com/keyboards/
+::
+::   layout defined by National Information Communications Technology 
+::                     Development Authority (NiDA)
+::   http:::www.nida.gov.kh
+::
+::   version:  1.0.1
+::
+::   date: 05.01.2006
+::
+::   author:  Jens Herden   (jens at khmeros.info)
+::
+:: there are four levels defined:
+::
+:: 1. normal  2. shift  3. alt/option  4. alt/option + shift
+::
+
+::  keys: `1234567890-=\
+
+` «
+S` »
+O` $200d
+
+1 $17e1
+S1 !
+O1 $200c
+OS1 $17f1
+
+2 $17e2
+S2 $17d7
+O2 @
+OS2 $17f2
+
+3 $17e3
+S3 "
+O3 $17d1
+OS3 $17f3
+
+4 $17e4
+S4 $17db
+O4 $24        :: dollar
+OS4 $17f4
+
+5 $17e5
+S5 %
+O5 $20ac      :: euro
+OS5 $17f5
+
+6 $17e6
+S6 $17cd
+O6 $17d9
+OS6 $17f6
+
+7 $17e7
+S7 $17d0
+O7 $17da
+OS7 $17f7
+
+8 $17e8
+S8 $17cf
+O8 *
+OS8 $17f8
+
+9 $17e9
+S9 (
+O9 {
+OS9 $17f9
+
+0 $17e0
+S0 )
+O0 }
+OS0 $17f0
+
+- $17a5
+S- $17cc
+O- x
+
+= $17b2
+S= =
+O= 17ce
+
+\ $17ae
+S\ $17ad
+O\ \
+
+
+::  keys: qwertyuiop[]
+
+q $1786
+Sq $1788
+Oq $17dc
+OSq $19e0
+
+w $17b9
+Sw $17ba
+Ow $17dd
+OSw $19e1
+
+e $17c1
+Se $17c2
+Oe $17af
+OSe $19e2
+
+r $179a
+Sr $17ac
+Or $17ab
+OSr $19e3
+
+t $178f
+St $1791
+Ot $17a8
+OSt $19e4
+
+y $1799
+Sy $17bd
+OSy $19e5
+
+u $17bb
+Su $17bc
+OSu $19e6
+
+i $17b7
+Si $17b8
+Oi $17a6
+OSi $19e7
+
+o $17c4
+So $17c5
+Oo $17b1
+OSo $19e8
+
+p $1795
+Sp $1797
+Op $17b0
+OSp $19e9
+
+[ $17c0
+S[ $17bf
+O[ $17a9
+OS[ $19ea
+
+] $17aa
+S] $17a7
+O] $17b3
+OS] $19eb
+
+::  keys: asdfghjkl;'
+
+a $17b6
+Sa $17b6$17c6
+OSa $19ec
+
+s $179f
+Ss $17c3
+OSs $19ed
+
+d $178a
+Sd $178c
+OSd $19ee
+
+f $1790
+Sf $1792
+OSd $19ef
+
+g $1784
+Sg $17a2
+OSg $19f0
+
+h $17a0
+Sh $17c7
+OSh $19f1
+
+j $17d2
+Sj $1789
+OSj $19f2
+
+k $1780
+Sk $1782
+Ok $179d
+OSk $19f3
+
+l $179b
+Sl $17a1
+OSl $19f4
+
+; $17be
+S; $17c4$17c7
+O; $17d6
+OS; $19f5
+
+' $17cb
+S' $17c9
+O' $17c8
+OS' $19f6
+
+::  keys: zxcvbnm,./
+
+z $178b
+Sz $178d
+OSz $19f7
+
+x $1781
+Sx $1783
+OSx $19f8
+
+c $1785
+Sc $1787
+OSc $19f9
+
+v $179c
+Sv $17c1$17c7
+OSv $19fa
+
+b $1794
+Sb $1796
+Ob $179e
+OSb $19fb
+
+n $1793
+Sn $178e
+OSn $19fc
+
+m $1798
+Sm $17c6
+OSm $19fd
+
+, $17bb$17c6
+S, $17bb$17c7
+O, ,
+OS, $19fe
+
+. $17d4
+S. $17d5
+O. .
+OS. $19ff
+
+/ $17ca
+S/ ?
+O/ /
+
+_ $200b
+S_ $20
+O_ $a0
