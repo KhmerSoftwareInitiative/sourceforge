@@ -1,0 +1,45 @@
+Version 1.9, Mar 9 2006
+ - Cleanup according to a patch from Paul Wise, thanks!
+ - Change the executeable name to lowercase
+ - Convert all files to unix line ending
+ 
+Version 1.8a Sep 23 2005
+ - Remove BOM mark and clarify license (Thanks Paul Wise !!)
+
+Version 1.8 Jan 11 2005
+ - Add hyphon and yen sign to ABC
+ - correct % printing problem in both
+
+Version 1.6 from July 25th
+ - Retouch all possibilities of PO+AA combinations which could lead to
+   a NYO, iuncluding the ones that have other vowels, exclude all cases
+   that do not have NYO acceptable coengs: RO, LO, PHO, NOU, YO, UO, TA
+ - Consider the case of register-shifter combined with SRA OE
+
+Version 1.5 from July 25th
+ - Sra OM or any other sign, when placed before vowel or coeng, must
+   be reordered.
+
+Version 1.4 from July 25th
+ - Sara u followed by sra AM should be converted to register
+   shifter. Changed.
+ - The assignation of register shifter to either musikatoan or Traisap
+   was wrong, it was the opposite except for letter B. It has been fixed.
+
+Version 1.3 from July 23rd
+ - following the case above, also consider SARAEI and another vowel
+   before a register-shifter
+ - Make sure in Limon fake BA changes to BA
+ - Make sure when U follows another vowel, it is shifted before (and
+   then analysed to be changed)
+
+Version 1.2. from June 8
+ - I add a little converter for the cases in which a shifter is written
+   after the vowel.
+
+Version 1.1 from June 2nd
+ - Adds support for SRA EI + CONSONANT + SRA II + COENG
+ - Converts REAHMUK and YUUKALEPINTU to SIGN CAMNUC PII KUUH when found
+   after a space (assume is not part of a word).
+
+Version 1 finished on May 30th
