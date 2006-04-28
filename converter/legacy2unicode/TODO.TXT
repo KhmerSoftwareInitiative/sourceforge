@@ -1,0 +1,16 @@
+
+- testcode that reads a file and convertes line by line and compares the 
+  result with another file
+- create legacy2unicode.exe file and installer
+- move encoding code out of FontData
+- improve changeEncoding
+- more fonts, more fonts
+- font aliases
+- XML/HTML converter
+- accept a folder instead of a file and make a bulk conversion
+- other output formats than UTF-8
+- make the hardcoded font in odt conversion configureable
+- detect moul fonts and replace them with unicode moul font for odt
+- better unittest for odt converter
+
+
