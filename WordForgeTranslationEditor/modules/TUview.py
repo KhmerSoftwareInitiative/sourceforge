@@ -65,7 +65,10 @@ class TUview(QtGui.QDockWidget):
         self.ui.txtTarget.setPlainText(currentUnit.target)
         ## disconnect to avoid that the signal is send because we just adjust the slider
         self.disconnect(self.ui.fileScrollBar, QtCore.SIGNAL("valueChanged(int)"), self.emitItemSelected)
-        self.ui.fileScrollBar.setSliderPosition(self.units.index(currentUnit))
+        value = int(currentUnit.getid())
+        self.ui.fileScrollBar.setSliderPosition(value)
+        self.ui.fileScrollBar.setValue(value)
+        #self.ui.fileScrollBar.setSliderPosition(self.units.index(currentUnit))
         ## connect slider signal again
         self.connect(self.ui.fileScrollBar, QtCore.SIGNAL("valueChanged(int)"), self.emitItemSelected)
 

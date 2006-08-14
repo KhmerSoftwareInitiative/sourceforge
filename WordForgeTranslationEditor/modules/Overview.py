@@ -34,7 +34,7 @@ class OverviewDock(QtGui.QDockWidget):
         self._actionShow = QtGui.QAction(self)
         self._actionShow.setObjectName("actionShowOverview")
         self.connect(self._actionShow, QtCore.SIGNAL("triggered()"), self.show)
-##        self.show()
+        self.show()
         
         # set column size
         self.ui.treeOverview.resizeColumnToContents(0)
@@ -62,13 +62,15 @@ class OverviewDock(QtGui.QDockWidget):
             return currentId
         except AttributeError:
             # try unit index in units
-            currentIndex = self.units.index(currentUnit)
-            return currentIndex
+            #currentIndex = self.units.index(currentUnit)
+            #return currentIndex
+            return 0
 
     def addItem(self, currentUnit):
         """Add one item to the list of source and target."""
-        self.units.append(currentUnit)
+        #self.units.append(currentUnit)
         item = QtGui.QTreeWidgetItem(self.ui.treeOverview)
+        self.items.append(item)
         id = self.getid(currentUnit)
         item.setText(0, str(id))
         item.setText(1, currentUnit.source)
@@ -86,17 +88,18 @@ class OverviewDock(QtGui.QDockWidget):
     def refillItems(self, units):
         """Clear and fill the tree widget with units"""
         self.units = []
+        self.items = []
         self.ui.treeOverview.clear()
         self.addItems(units)
 
     def updateItem(self, currentUnit):
         ## FIXME: something here is very slow if you have many entries?? Jens
-        id = self.getid(currentUnit)
-        try:
-            item = self.ui.treeOverview.findItems(str(id), QtCore.Qt.MatchExactly)[0]
-        except IndexError:
-            return
+        id = int(self.getid(currentUnit))
+        item = self.items[id]
+        #model = QtCore.QModelIndex().row()
+        #item = self.ui.treeOverview.itemFromIndex(model)
         self.ui.treeOverview.setCurrentItem(item)
+        
 
     def clear(self):
         self.ui.treeOverview.clear()
