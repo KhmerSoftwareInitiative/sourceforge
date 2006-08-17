@@ -12,3 +12,5 @@ FIXME:
 - set a minimum size for source and target so that the user can not make them disappear
 - remove the word index from the header in overview, it not really carry meaning and it
     looks ugly when I make the column small
+    
+- COMMENT YOUR CODE!!!

@@ -20,6 +20,8 @@
 from PyQt4 import QtCore
 from translate.storage import factory
 
+## FIXME: one class in one file! remove this class from here
+##        and find out why there is also a Status.py?? Jens
 class status:
     def __init__(self, units):
         self.numFuzzy = 0

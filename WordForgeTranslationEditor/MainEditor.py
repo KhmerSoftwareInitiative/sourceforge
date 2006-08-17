@@ -17,6 +17,10 @@
 # 
 # This module is working on the main windows of Editor
 
+
+## FIXME: move MainWindow class into a module
+##        and make sure that the command you call does not use capital characters, Jens
+
 import sys
 import os.path
 ## add a modules path in sys.path so the other module inside it is known during import
@@ -41,6 +45,7 @@ class MainWindow(QtGui.QMainWindow):
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)         
         self.resize(800, 600)
+        ## FIXME: what should statusstring mean? Jens
         self.statusBar().showMessage(self.tr("statusString"))
         self.ui.recentaction = []
         self.addRecentFileAction()                
@@ -118,6 +123,10 @@ class MainWindow(QtGui.QMainWindow):
         self.ui.actionSaveas.setEnabled(True)
         self.disableFirstPrev()
         self.enableNextLast()   
+        ## FIXME: it is a bad idea to contruct a QSettings with arguments in more than 
+        ##        one place, because it is hard to maintain this code in many places! 
+        ##        Read the docs of QSettings and find a solution to set the
+        ##        names only once. Jens
         settings = QtCore.QSettings("KhmerOS", "Translation Editor")
         files = settings.value("recentFileList").toStringList()
         files.removeAll(fileName)        
@@ -137,9 +146,17 @@ class MainWindow(QtGui.QMainWindow):
         files = settings.value("recentFileList").toStringList()
         numRecentFiles = min(files.count(), self.MaxRecentFiles)       
         
+        ## FIXME: you do not use self.ui.recentaction anywhere else, so
+        ##        why do you save the actions there?
+        ##        simply use one variable here. Jens
         for i in range(numRecentFiles):            
+            ## TODO: check if you better use QMenu:addAction here already. Jens
             self.ui.recentaction.append(QtGui.QAction(self))
+            ## FIXME: what are you doing here? You should never assign
+            ##        the same name to more than on object!
+            ##        Why do you need a objectName at all? Jens
             self.ui.recentaction[i].setObjectName("Open_recentAction")
+            ## TODO: check if setText can be done in the constructor above. Jens
             self.ui.recentaction[i].setText(files[i])        
             self.ui.menuOpen_Recent.addAction(self.ui.recentaction[i])
             self.connect(self.ui.recentaction[i], QtCore.SIGNAL("triggered()"), self.openRecentFile)
